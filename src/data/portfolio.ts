@@ -122,8 +122,8 @@ export const portfolioData = {
     location: 'Bengaluru, Karnataka, India',
     githubUrl: 'https://github.com/ravichandra656788-debug',
     githubHandle: 'github.com/ravichandra656788-debug',
-    linkedinUrl: 'https://www.linkedin.com/in/ravichandra-h-007',
-    linkedinHandle: 'linkedin.com/in/ravichandra-h-007',
+    linkedinUrl: 'https://www.linkedin.com/in/ravichandra-h-o07',
+    linkedinHandle: 'www.linkedin.com/in/ravichandra-h-o07',
     // Set profileImageUrl to a path in /public/images/profile.jpg when you want to display a photograph
     profileImageUrl: '' as string,
   },

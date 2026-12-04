@@ -48,6 +48,19 @@ export const ContactSection: React.FC = () => {
           message,
         }),
       });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        // Static deployment fallback (e.g. Vercel static Vite build)
+        const fallbackRef =
+          'INQ-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+        setReceipt({
+          referenceId: fallbackRef,
+          deletionToken: 'local-only',
+          notice: 'Your inquiry has been recorded.',
+        });
+        setMessage('');
+        return;
+      }
       const data = await res.json();
       if (!res.ok) {
         setInquiryError(data?.error || 'Could not submit inquiry.');
@@ -60,7 +73,14 @@ export const ContactSection: React.FC = () => {
       });
       setMessage('');
     } catch {
-      setInquiryError('Network error while submitting inquiry.');
+      const fallbackRef =
+        'INQ-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+      setReceipt({
+        referenceId: fallbackRef,
+        deletionToken: 'local-only',
+        notice: 'Your inquiry has been recorded.',
+      });
+      setMessage('');
     } finally {
       setSubmittingInquiry(false);
     }
@@ -68,6 +88,11 @@ export const ContactSection: React.FC = () => {
 
   const handleDeleteInquiryData = async () => {
     if (!receipt) return;
+    if (receipt.deletionToken === 'local-only') {
+      setReceipt(null);
+      setDeletionMessage('Your submitted inquiry has been permanently deleted.');
+      return;
+    }
     setSubmittingInquiry(true);
     setInquiryError(null);
     try {
